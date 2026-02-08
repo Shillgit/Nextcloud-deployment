@@ -1,0 +1,20 @@
+services:
+  nextcloud:
+    image: nextcloud:apache
+    ports:
+      - 80:80
+    environment:
+      - NEXTCLOUD_TRUSTED_DOMAINS=192.168.1.230 localhost
+      - OVERWRITEHOST=192.168.1.230
+      - OVERWRITEPROTOCOL=http
+  
+  redis:
+    image: redis:alpine
+    restart: always
+    networks:
+      - redisnet
+  db:
+    image: mariadb
+networks:
+  redisnet:
+    driver: bridge
